@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A stylish gold and black calendar web app.">
+  <title>Gilded Calendar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Gilded Calendar home"><span class="brand-mark">G</span><span>GILDED<span class="brand-light">.CAL</span></span></a>
+      <div class="topbar-right">
+        <span class="live-dot"></span><span class="today-label" id="todayLabel"></span>
+      </div>
+    </header>
+
+    <section class="intro">
+      <div>
+        <p class="eyebrow">YOSEPH ESHETU, GUR/01034/17
+        <h1>Make every day <em>count.</em></h1>
+        <p class="subtitle">A little clarity. A little elegance. A better way to plan.</p>
+      </div>
+      <button class="today-button" id="todayButton" type="button">↗ &nbsp; Today</button>
+    </section>
+
+    <section class="calendar-card" aria-label="Calendar">
+      <div class="calendar-toolbar">
+        <div>
+          <p class="eyebrow">MONTHLY OVERVIEW</p>
+          <h2 id="monthTitle">Month Year</h2>
+        </div>
+        <div class="calendar-actions">
+          <button class="icon-button" id="prevMonth" aria-label="Previous month">‹</button>
+          <button class="icon-button" id="nextMonth" aria-label="Next month">›</button>
+          <button class="export-button" id="exportButton" title="Export calendar">↓ <span>Export</span></button>
+          <button class="add-button" id="addEventButton">＋ <span>Add event</span></button>
+        </div>
+      </div>
+
+      <div class="calendar-grid weekday-row" aria-hidden="true">
+        <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+      </div>
+      <div class="calendar-grid days-grid" id="calendarDays"></div>
+
+      <div class="calendar-footer">
+        <div class="legend"><span class="legend-dot"></span> Today <span class="legend-ring"></span> Selected day</div>
+        <span id="eventCount">0 events this month</span>
+      </div>
+    </section>
+
+    <section class="details-panel">
+      <div class="details-heading">
+        <div><p class="eyebrow">YOUR SCHEDULE</p><h3 id="selectedDateTitle">Select a date</h3></div>
+        <span class="schedule-count" id="dayCount">0 EVENTS</span>
+      </div>
+      <div class="schedule-tools">
+        <input id="searchEvents" type="search" placeholder="Search all your events..." aria-label="Search all events">
+        <button class="filter-button active" id="showDayButton" type="button">Selected day</button>
+        <button class="filter-button" id="showAllButton" type="button">All events</button>
+      </div>
+      <div id="eventList" class="event-list">
+        <div class="empty-state"><span class="empty-icon">✦</span><p>Your day is wide open.</p><small>Add an event to make a plan.</small></div>
+      </div>
+    </section>
+
+    <footer>DESIGNED TO KEEP YOUR DAYS IN GOLDEN ORDER <span>✦</span></footer>
+  </main>
+
+  <dialog id="eventDialog" class="event-dialog">
+    <form id="eventForm">
+      <div class="dialog-top"><div><p class="eyebrow">PLAN SOMETHING</p><h2 id="dialogTitle">New event</h2></div><button type="button" class="close-button" id="closeDialog" aria-label="Close">×</button></div>
+      <label for="eventName">Event name</label>
+      <input id="eventName" name="eventName" type="text" placeholder="e.g. Study session" maxlength="70" required>
+      <div class="form-row">
+        <div><label for="eventDate">Date</label><input id="eventDate" name="eventDate" type="date" required></div>
+        <div><label for="eventTime">Time</label><input id="eventTime" name="eventTime" type="time"></div>
+      </div>
+      <label for="eventCategory">Category</label>
+      <select id="eventCategory" name="eventCategory">
+        <option value="Personal">Personal</option>
+        <option value="Study">Study</option>
+        <option value="Work">Work</option>
+        <option value="Health">Health</option>
+        <option value="Other">Other</option>
+      </select>
+      <label for="eventNote">Note <span class="optional">(optional)</span></label>
+      <textarea id="eventNote" name="eventNote" rows="3" placeholder="Add a little detail..."></textarea>
+      <div class="dialog-actions"><button type="button" class="cancel-button" id="cancelDialog">Cancel</button><button class="save-button" type="submit">Save event</button></div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
